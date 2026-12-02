@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<link rel="icon" href="data:,">
+<title>Teluk Senja Sprint — Night Harbour Race</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #081221; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  /* Read aloud, never shown: the status line screen readers announce. */
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  /* On-screen touch controls: big, at the edges, off the racing line. */
+  #touch { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  .tbtn {
+    position: absolute; pointer-events: auto;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; border: 2px solid rgba(255,255,255,0.45);
+    background: rgba(10, 18, 30, 0.45); color: #fff;
+    font: 700 22px/1 system-ui, sans-serif; user-select: none; -webkit-user-select: none;
+    touch-action: none;
+  }
+  .tbtn:active { background: rgba(255, 210, 62, 0.55); }
+  #btn-left { left: 18px; bottom: 170px; width: 76px; height: 76px; }
+  #btn-right { left: 112px; bottom: 170px; width: 76px; height: 76px; }
+  #btn-drift { left: 65px; bottom: 262px; width: 76px; height: 56px; border-radius: 28px; font-size: 16px; }
+  #btn-brake { right: 112px; bottom: 170px; width: 76px; height: 76px; }
+  #btn-gas { right: 18px; bottom: 170px; width: 88px; height: 88px; background: rgba(255, 122, 26, 0.5); }
+  #btn-start {
+    left: 50%; bottom: 84px; transform: translateX(-50%);
+    width: 190px; height: 58px; border-radius: 29px; font-size: 20px; letter-spacing: 1px;
+    background: rgba(255, 210, 62, 0.85); color: #1a1206; border-color: rgba(255,255,255,0.7);
+  }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Teluk Senja Sprint: a night harbour race. Steer with arrows or the on-screen buttons, three laps, four cars."></canvas>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="touch">
+  <div class="tbtn" id="btn-left" aria-label="Steer left">&#8592;</div>
+  <div class="tbtn" id="btn-right" aria-label="Steer right">&#8594;</div>
+  <div class="tbtn" id="btn-drift">DRIFT</div>
+  <div class="tbtn" id="btn-brake">BRAKE</div>
+  <div class="tbtn" id="btn-gas">GAS</div>
+  <div class="tbtn" id="btn-start">START</div>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
